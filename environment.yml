@@ -1,5 +1,0 @@
-name: /bladder_cancer/envs/rnaseq
-channels:
-  - conda-forge
-  - bioconda
-dependencies: []

@@ -1,0 +1,29 @@
+# Raw data and reference genomes
+data/
+
+# Alignment files
+*.sam
+*.bam
+*.bai
+
+# STAR temporary files and logs
+*_STARtmp/
+*Log.out
+*Log.progress.out
+*Log.std.out
+*Log.final.out
+
+# SLURM
+slurm-*.out
+*.err
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Windows metadata
+*:Zone.Identifier
+
+# Editor settings
+.vscode/

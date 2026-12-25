@@ -2,7 +2,8 @@
 
 ## Problem to solve
 
-There’s a minor metadata problem in a [bladder cancer paper](https://www.nature.com/articles/s41388-023-02662-1) affecting its reproducibility: the tumour samples in the `tablecounts_raw` table are labelled 1–15, but the samples on the NCBI page for the RNA-seq experiment have labels like `T2542`.
+There’s a minor metadata problem in a [bladder cancer paper](https://www.nature.com/articles/s41388-023-02662-1) affecting its reproducibility: the tumour samples in `tablecounts_raw` (a supplementary file on
+[GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195768)) are labelled 1–15, but the samples on the NCBI page for the RNA-seq experiment have labels like `T2542`.
 
 NCBI, of course, also has accession IDs like `GSM5849884`, and these run in ascending order, so you may think they correspond to samples 1–15 in ascending order.
 

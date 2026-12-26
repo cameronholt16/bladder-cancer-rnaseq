@@ -17,22 +17,35 @@ For the motivation, results and remaining uncertainty, see
 
 ## Inputs
 
-- The original compressed `GSE195768_tablecounts_raw.csv.gz` from GEO. Its contents are tab-separated, with 57,820 Ensembl gene IDs.
-- The 15 STAR `ReadsPerGene.out.tab` files from SRR17832715 through SRR17832729. The script expects names like `SRR17832715_1M.star.ReadsPerGene.out.tab` in a folder or its subdirectories. Hidden staging folders are ignored.
+- The 15 STAR `ReadsPerGene.out.tab` files generated during alignment,
+  included in `data/star_counts/` to allow sample matching to be
+  reproduced without repeating the alignment.
+- The authors' raw gene count matrix, available from
+  [GEO (GSE195768)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195768).
 
-Each profile uses the first million paired reads from one run, aligned against GRCh37.p13 with GENCODE v19 and STAR GeneCounts. The initial workflow uses the FASTQs as downloaded. This is a sample-matching analysis. It does not claim to reproduce the study's trimming, full-depth quantification, or downstream differential expression results.
+I've linked to the original count matrix as I'm unsure about
+redistribution rights for the authors' data.
 
-## Run locally
+## Running locally
 
-From the repository root, with this folder saved as `sample_matching/`, install NumPy in a Python 3 environment if needed. The example uses `data/raw/` for the published file and `data/star_counts/` for the 15 small count files. Substitute your own paths if they differ.
+Requires Python 3 and NumPy.
+
+From the repository root, create a directory for the published counts:
 
 ```bash
-python3 -m pip install numpy
+mkdir -p data/raw
+```
+
+On the GEO page linked above, scroll down to the supplementary files
+and download `GSE195768_tablecounts_raw.csv.gz` into `data/raw/`.
+Leave the file compressed.
+
+Run:
+
+```bash
 python3 sample_matching/match_runs.py data/raw/GSE195768_tablecounts_raw.csv.gz \
     data/star_counts --out results/sample_matching
 ```
-
-Only the gene count files are required from the cluster. There is no need to transfer FASTQs, SAM files or the index. Keep sequencing data and personal cluster details out of the public repository.
 
 ## Method
 

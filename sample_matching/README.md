@@ -23,8 +23,7 @@ For the motivation, results and remaining uncertainty, see
 - The authors' raw gene count matrix, available from
   [GEO (GSE195768)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195768).
 
-I've linked to the original count matrix as I'm unsure about
-redistribution rights for the authors' data.
+I've linked to the original count matrix, rather than providing it, as I don't know anything about republishing people's data. The downside of this is that you need to make sure the file paths match my conventions (described below) to reproduce the analysis.
 
 ## Running locally
 

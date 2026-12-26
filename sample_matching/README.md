@@ -1,8 +1,19 @@
-# Matching 15 bladder tumour RNA-seq runs to the GSE195768 count matrix
+# Sample matching
 
-The [GEO series](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195768) provides a raw gene count matrix with columns labelled `Sample 1` through `Sample 15`. Which public sequencing run best matches each column? This analysis compares expression profiles without assuming that accession order and column order agree.
+I used these scripts to match 15 RNA-seq runs to the numbered
+samples in the authors' published gene count matrix.
 
-**Status** · The depth simulation and software checks are complete. The run-to-column assignments still need the 15 measured STAR count files. The simulation does not establish any real match.
+I found a likely assignment for all 15 samples, although some
+matches are considerably less convincing than others.
+
+For the motivation, results and remaining uncertainty, see
+[my write-up](../docs/sample_matching.md).
+
+## Scripts
+
+- `match_runs.py` compares gene expression profiles and identifies
+  candidate matches.
+- `plot_matches.py` generates a heatmap of the correlation matrix.
 
 ## Inputs
 
